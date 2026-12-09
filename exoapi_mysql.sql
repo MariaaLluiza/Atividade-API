@@ -1,0 +1,31 @@
+CREATE DATABASE IF NOT EXISTS exoapi
+  CHARACTER SET utf8mb4
+  COLLATE utf8mb4_unicode_ci;
+
+USE exoapi;
+
+CREATE TABLE IF NOT EXISTS Usuarios (
+    Id INT NOT NULL AUTO_INCREMENT,
+    Nome VARCHAR(100) NOT NULL,
+    Email VARCHAR(150) NOT NULL,
+    SenhaHash VARCHAR(255) NOT NULL,
+    CriadoEm DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    PRIMARY KEY (Id),
+    UNIQUE KEY UK_Usuarios_Email (Email)
+) ENGINE=InnoDB;
+
+CREATE TABLE IF NOT EXISTS Projetos (
+    Id INT NOT NULL AUTO_INCREMENT,
+    Nome VARCHAR(150) NOT NULL,
+    Descricao VARCHAR(1000) NULL,
+    DataInicio DATETIME NULL,
+    DataFim DATETIME NULL,
+    Status VARCHAR(30) NOT NULL DEFAULT 'Pendente',
+    CriadoEm DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    UsuarioId INT NOT NULL,
+    PRIMARY KEY (Id),
+    KEY IX_Projetos_UsuarioId (UsuarioId),
+    CONSTRAINT FK_Projetos_Usuarios_UsuarioId
+        FOREIGN KEY (UsuarioId) REFERENCES Usuarios(Id)
+        ON DELETE CASCADE
+) ENGINE=InnoDB;
